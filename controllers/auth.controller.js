@@ -3,7 +3,7 @@ import JWTUtils from "../utils/jwt.util.js";
 class AuthController {
   static async register(req, res) {
     try {
-      const { username, password, email } = req.body;
+      const { username, password, email, role } = req.body;
 
       if (!username || !password) {
         return res.status(400).json({
@@ -19,7 +19,7 @@ class AuthController {
         });
       }
 
-      const user = await UserModel.create({ username, password, email });
+      const user = await UserModel.create({ username, password, email, role });
 
       return res.status(201).json({
         success: true,

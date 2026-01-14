@@ -19,7 +19,7 @@ class User {
   }
 
   static async create(userData) {
-    const { username, password, email } = userData;
+    const { username, password, email, role } = userData;
 
     if (this.findByUsername(username)) {
       throw new Error("Username already exists");
@@ -32,7 +32,7 @@ class User {
       username,
       password: hashedPassword,
       email,
-      role: "user",
+      role: role ?? "user",
       createdAt: new Date(),
     };
 
